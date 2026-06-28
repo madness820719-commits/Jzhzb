@@ -1,0 +1,414 @@
+--// Linoria Rivals-Style Clean Menu
+--// Save this as: linoria_rivals_style_menu.txt
+--// UI-only template. Add your own allowed/local logic inside callbacks.
+
+local repo = "https://raw.githubusercontent.com/violin-suzutsuki/LinoriaLib/main/"
+
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+
+local Window = Library:CreateWindow({
+    Title = "Unnamed Enhancements | Rivals Style",
+    Center = true,
+    AutoShow = true,
+    TabPadding = 8,
+    MenuFadeTime = 0.18
+})
+
+local Tabs = {
+    Main = Window:AddTab("Main"),
+    Combat = Window:AddTab("Combat"),
+    Visuals = Window:AddTab("Visuals"),
+    Movement = Window:AddTab("Movement"),
+    Misc = Window:AddTab("Misc"),
+    Settings = Window:AddTab("Settings")
+}
+
+--// MAIN
+
+local MainLeft = Tabs.Main:AddLeftGroupbox("Dashboard")
+local MainRight = Tabs.Main:AddRightGroupbox("Information")
+
+MainLeft:AddLabel("Status: Loaded")
+MainLeft:AddLabel("Version: 1.0.0")
+MainLeft:AddDivider()
+
+MainLeft:AddButton({
+    Text = "Notify Test",
+    Func = function()
+        Library:Notify("Menu is working.", 3)
+    end,
+    Tooltip = "Shows a test notification"
+})
+
+MainLeft:AddToggle("MasterSwitch", {
+    Text = "Master Switch",
+    Default = false,
+    Tooltip = "Main UI toggle placeholder",
+    Callback = function(Value)
+        print("Master Switch:", Value)
+    end
+})
+
+MainRight:AddLabel("Clean Linoria UI")
+MainRight:AddLabel("Rivals-inspired layout")
+MainRight:AddDivider()
+MainRight:AddLabel("No cheat logic included.")
+MainRight:AddLabel("Use for your own UI/testing.")
+
+--// COMBAT UI PLACEHOLDERS
+
+local CombatLeft = Tabs.Combat:AddLeftGroupbox("Aim Settings")
+local CombatRight = Tabs.Combat:AddRightGroupbox("Weapon Settings")
+
+CombatLeft:AddToggle("AimAssistUI", {
+    Text = "Aim Assist UI",
+    Default = false,
+    Tooltip = "UI placeholder only",
+    Callback = function(Value)
+        print("Aim Assist UI:", Value)
+    end
+})
+
+CombatLeft:AddSlider("AimStrength", {
+    Text = "Strength",
+    Default = 50,
+    Min = 0,
+    Max = 100,
+    Rounding = 0,
+    Tooltip = "UI value only",
+    Callback = function(Value)
+        print("Strength:", Value)
+    end
+})
+
+CombatLeft:AddSlider("AimSmoothness", {
+    Text = "Smoothness",
+    Default = 25,
+    Min = 1,
+    Max = 100,
+    Rounding = 0,
+    Tooltip = "UI value only",
+    Callback = function(Value)
+        print("Smoothness:", Value)
+    end
+})
+
+CombatLeft:AddDropdown("TargetMode", {
+    Text = "Target Mode",
+    Values = { "Closest", "Lowest Health", "Mouse Position" },
+    Default = "Closest",
+    Multi = false,
+    Tooltip = "UI dropdown only",
+    Callback = function(Value)
+        print("Target Mode:", Value)
+    end
+})
+
+CombatLeft:AddLabel("Aim Key"):AddKeyPicker("AimKey", {
+    Default = "Q",
+    SyncToggleState = false,
+    Mode = "Hold",
+    Text = "Aim Key",
+    Tooltip = "Keybind placeholder"
+})
+
+CombatRight:AddToggle("RecoilControlUI", {
+    Text = "Recoil Control UI",
+    Default = false,
+    Tooltip = "UI placeholder only",
+    Callback = function(Value)
+        print("Recoil Control UI:", Value)
+    end
+})
+
+CombatRight:AddSlider("RecoilAmount", {
+    Text = "Recoil Amount",
+    Default = 30,
+    Min = 0,
+    Max = 100,
+    Rounding = 0,
+    Callback = function(Value)
+        print("Recoil Amount:", Value)
+    end
+})
+
+CombatRight:AddToggle("AutoReloadUI", {
+    Text = "Auto Reload UI",
+    Default = false,
+    Tooltip = "UI placeholder only",
+    Callback = function(Value)
+        print("Auto Reload UI:", Value)
+    end
+})
+
+CombatRight:AddDropdown("WeaponPreset", {
+    Text = "Weapon Preset",
+    Values = { "Default", "Rifle", "Shotgun", "Sniper", "Pistol" },
+    Default = "Default",
+    Multi = false,
+    Callback = function(Value)
+        print("Weapon Preset:", Value)
+    end
+})
+
+--// VISUALS
+
+local VisualsLeft = Tabs.Visuals:AddLeftGroupbox("ESP Style UI")
+local VisualsRight = Tabs.Visuals:AddRightGroupbox("World")
+
+VisualsLeft:AddToggle("BoxesUI", {
+    Text = "Boxes",
+    Default = false,
+    Tooltip = "Visual UI placeholder",
+    Callback = function(Value)
+        print("Boxes:", Value)
+    end
+})
+
+VisualsLeft:AddToggle("NamesUI", {
+    Text = "Names",
+    Default = false,
+    Callback = function(Value)
+        print("Names:", Value)
+    end
+})
+
+VisualsLeft:AddToggle("HealthUI", {
+    Text = "Health Bar",
+    Default = false,
+    Callback = function(Value)
+        print("Health Bar:", Value)
+    end
+})
+
+VisualsLeft:AddToggle("DistanceUI", {
+    Text = "Distance",
+    Default = false,
+    Callback = function(Value)
+        print("Distance:", Value)
+    end
+})
+
+VisualsLeft:AddSlider("VisualDistance", {
+    Text = "Max Distance",
+    Default = 500,
+    Min = 50,
+    Max = 2000,
+    Rounding = 0,
+    Callback = function(Value)
+        print("Max Distance:", Value)
+    end
+})
+
+VisualsLeft:AddLabel("Visual Color"):AddColorPicker("VisualColor", {
+    Default = Color3.fromRGB(180, 80, 255),
+    Title = "Visual Color",
+    Tooltip = "Changes UI color value only",
+    Callback = function(Value)
+        print("Visual Color:", Value)
+    end
+})
+
+VisualsRight:AddToggle("FullbrightUI", {
+    Text = "Fullbright UI",
+    Default = false,
+    Tooltip = "UI placeholder only",
+    Callback = function(Value)
+        print("Fullbright UI:", Value)
+    end
+})
+
+VisualsRight:AddToggle("NoFogUI", {
+    Text = "No Fog UI",
+    Default = false,
+    Callback = function(Value)
+        print("No Fog UI:", Value)
+    end
+})
+
+VisualsRight:AddToggle("FOVCircleUI", {
+    Text = "FOV Circle",
+    Default = false,
+    Callback = function(Value)
+        print("FOV Circle:", Value)
+    end
+})
+
+VisualsRight:AddSlider("FOVSize", {
+    Text = "FOV Size",
+    Default = 120,
+    Min = 20,
+    Max = 500,
+    Rounding = 0,
+    Callback = function(Value)
+        print("FOV Size:", Value)
+    end
+})
+
+VisualsRight:AddLabel("FOV Color"):AddColorPicker("FOVColor", {
+    Default = Color3.fromRGB(255, 255, 255),
+    Title = "FOV Color",
+    Callback = function(Value)
+        print("FOV Color:", Value)
+    end
+})
+
+--// MOVEMENT
+
+local MovementLeft = Tabs.Movement:AddLeftGroupbox("Player")
+local MovementRight = Tabs.Movement:AddRightGroupbox("Extra")
+
+MovementLeft:AddToggle("SpeedUI", {
+    Text = "Speed UI",
+    Default = false,
+    Tooltip = "UI placeholder only",
+    Callback = function(Value)
+        print("Speed UI:", Value)
+    end
+})
+
+MovementLeft:AddSlider("SpeedValue", {
+    Text = "Speed Value",
+    Default = 16,
+    Min = 16,
+    Max = 200,
+    Rounding = 0,
+    Callback = function(Value)
+        print("Speed Value:", Value)
+    end
+})
+
+MovementLeft:AddToggle("JumpUI", {
+    Text = "Jump UI",
+    Default = false,
+    Callback = function(Value)
+        print("Jump UI:", Value)
+    end
+})
+
+MovementLeft:AddSlider("JumpValue", {
+    Text = "Jump Value",
+    Default = 50,
+    Min = 50,
+    Max = 250,
+    Rounding = 0,
+    Callback = function(Value)
+        print("Jump Value:", Value)
+    end
+})
+
+MovementRight:AddToggle("FlyUI", {
+    Text = "Fly UI",
+    Default = false,
+    Callback = function(Value)
+        print("Fly UI:", Value)
+    end
+}):AddKeyPicker("FlyKey", {
+    Default = "V",
+    Mode = "Toggle",
+    Text = "Fly Key"
+})
+
+MovementRight:AddSlider("FlySpeed", {
+    Text = "Fly Speed",
+    Default = 50,
+    Min = 10,
+    Max = 300,
+    Rounding = 0,
+    Callback = function(Value)
+        print("Fly Speed:", Value)
+    end
+})
+
+MovementRight:AddToggle("NoClipUI", {
+    Text = "NoClip UI",
+    Default = false,
+    Callback = function(Value)
+        print("NoClip UI:", Value)
+    end
+})
+
+--// MISC
+
+local MiscLeft = Tabs.Misc:AddLeftGroupbox("Utility")
+local MiscRight = Tabs.Misc:AddRightGroupbox("Config Info")
+
+MiscLeft:AddInput("CustomText", {
+    Default = "",
+    Numeric = false,
+    Finished = false,
+    Text = "Custom Text",
+    Placeholder = "Type here...",
+    Tooltip = "Textbox example",
+    Callback = function(Value)
+        print("Custom Text:", Value)
+    end
+})
+
+MiscLeft:AddDropdown("ModeSelector", {
+    Text = "Mode",
+    Values = { "Legit", "Balanced", "Aggressive", "Custom" },
+    Default = "Balanced",
+    Multi = false,
+    Callback = function(Value)
+        print("Mode:", Value)
+    end
+})
+
+MiscLeft:AddButton({
+    Text = "Print Current Mode",
+    Func = function()
+        print("Selected Mode:", Options.ModeSelector.Value)
+    end
+})
+
+MiscRight:AddLabel("Config support enabled.")
+MiscRight:AddLabel("Theme support enabled.")
+MiscRight:AddDivider()
+MiscRight:AddLabel("Press END to toggle menu.")
+
+--// SETTINGS
+
+local SettingsLeft = Tabs.Settings:AddLeftGroupbox("Menu")
+local SettingsRight = Tabs.Settings:AddRightGroupbox("Credits")
+
+SettingsLeft:AddLabel("Menu Keybind"):AddKeyPicker("MenuKeybind", {
+    Default = "End",
+    NoUI = true,
+    Text = "Menu Keybind",
+    Tooltip = "Toggles the menu"
+})
+
+Library.ToggleKeybind = Options.MenuKeybind
+
+SettingsLeft:AddButton({
+    Text = "Unload Menu",
+    Func = function()
+        Library:Unload()
+    end,
+    Tooltip = "Removes the UI"
+})
+
+SettingsRight:AddLabel("LinoriaLib UI")
+SettingsRight:AddLabel("Rivals-style clean layout")
+SettingsRight:AddLabel("Made as a template")
+
+--// Managers
+
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
+
+ThemeManager:SetFolder("RivalsStyleUI")
+SaveManager:SetFolder("RivalsStyleUI/configs")
+
+SaveManager:BuildConfigSection(Tabs.Settings)
+ThemeManager:ApplyToTab(Tabs.Settings)
+
+SaveManager:LoadAutoloadConfig()
+
+Library:Notify("Rivals-style Linoria menu loaded.", 4)
